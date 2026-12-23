@@ -1,121 +1,18 @@
-💼 Rahman Sk – Personal Portfolio
+# Shaik Abdul Rahman — Developer Portfolio
 
-A modern, responsive personal portfolio website built using React, showcasing my skills, projects, and contact information.
-This portfolio is designed to highlight my work as a Full-Stack Web Developer, with smooth animations, clean UI, and a professional layout.
+A single-page React portfolio built with Vite and Tailwind CSS. The portfolio content is based on Shaik Abdul Rahman's resume.
 
-🌐 Live Demo: https://react-portfolio-henna-five.vercel.app/
+## Run locally
 
-🚀 Features
+Requires Node.js 20.19+.
 
-✅ Responsive Design – Works on all devices (desktop, tablet, mobile)
-✅ Smooth Animations – Powered by Framer Motion for elegant transitions
-✅ Projects Showcase – Displays all personal and professional projects
-✅ Skills Section – Highlights frontend, backend, and tools proficiency
-✅ About Me Section – A brief introduction and professional overview
-✅ Contact Form – Integrated with EmailJS (or API endpoint) for messages
-✅ Deployed on Vercel – Fast, reliable, and globally accessible
-
-🛠️ Tech Stack
-
-Frontend:
-
-React (Vite or CRA)
-
-React Router
-
-Framer Motion
-
-Tailwind CSS / Custom CSS
-
-EmailJS (for contact form)
-
-Deployment:
-
-Vercel (https://vercel.com
-)
-
-⚙️ Installation & Setup (For Local Development)
-1️⃣ Clone the Repository
-git clone https://github.com/Rahmansk22/react-portfolio.git
-cd react-portfolio
-
-2️⃣ Install Dependencies
+```bash
 npm install
-
-3️⃣ Run the App
 npm run dev
+```
 
+Create a production build with `npm run build`.
 
-Your app will start at 👉 http://localhost:5173
+## Customize
 
-📁 Folder Structure
-react-portfolio/
-│
-├── public/
-│   ├── favicon.ico
-│   ├── index.html
-│
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Projects.jsx
-│   │   ├── Skills.jsx
-│   │   ├── Contact.jsx
-│   │   └── Footer.jsx
-│   │
-│   ├── assets/
-│   │   └── images, icons, etc.
-│   │
-│   ├── App.jsx
-│   ├── main.jsx
-│   ├── index.css
-│
-├── package.json
-└── README.md
-
-🎨 Customization
-
-You can easily customize the site by editing the content in:
-
-src/components/About.jsx → Update bio and image
-
-src/components/Projects.jsx → Add your project details
-
-src/components/Skills.jsx → Modify your skills list
-
-src/components/Contact.jsx → Update your email or EmailJS config
-
-📦 Deployment on Vercel
-
-1️⃣ Push your project to GitHub
-2️⃣ Go to https://vercel.com/
-
-3️⃣ Import your repository
-4️⃣ Click Deploy
-
-Your portfolio will be live in seconds 🌎
-
-🧠 Future Enhancements
-
-Add blog or case study section
-
-Integrate backend for dynamic project management
-
-Add theme toggle (light/dark mode)
-
-Include animated 3D elements with React Three Fiber
-
-👨‍💻 Author
-
-Rahman Sk
-💼 Full-Stack Developer
-📍 India
-🌐 GitHub
-
-💌 Portfolio
-
-🪪 License
-
-This project is licensed under the MIT License — free for personal or professional use.
+Update the biography and location in `Hero.jsx`, skills and metrics in `About.jsx`, projects in `Projects.jsx`, work history in `Experience.jsx`, and education, certifications, and achievements in `Education.jsx`. Contact details and profile URLs are in `Contact.jsx`; page metadata is in `index.html`.

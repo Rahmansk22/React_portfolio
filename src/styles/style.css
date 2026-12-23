@@ -1,0 +1,870 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  background: #000000;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  background: #000000;
+  color: #f5f5f7;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(165, 180, 252, 0.25);
+  color: #ffffff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-mode-shell {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.game-mode-shell canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.game-mobile-only,
+.game-touch-controls,
+.game-route-banner,
+.game-route-mobile {
+  display: none;
+}
+
+.game-car-actions {
+  display: flex;
+}
+
+.game-start-touch {
+  display: none;
+}
+
+.game-mobile-utility {
+  display: flex;
+  width: 42px;
+  height: 46px;
+  flex: 0 0 42px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-width: 1px;
+  border-radius: 12px;
+  background: rgba(18, 9, 31, 0.9);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  backdrop-filter: blur(14px);
+  touch-action: manipulation;
+}
+
+.game-mobile-utility small {
+  font-size: 7px;
+  letter-spacing: 0.08em;
+}
+
+.game-touch-button {
+  display: flex;
+  width: clamp(3.25rem, 16vw, 3.75rem);
+  height: clamp(3.25rem, 16vw, 3.75rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  background: rgba(18, 9, 31, 0.82);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.26);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+  backdrop-filter: blur(12px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-touch-button:active {
+  transform: scale(0.94);
+  background: rgba(67, 45, 79, 0.94);
+}
+
+.game-touch-button:focus-visible {
+  outline: 2px solid #a5f3fc;
+  outline-offset: 3px;
+}
+
+.game-touch-action {
+  border-width: 1px;
+  font-size: 19px;
+}
+
+.game-touch-action small {
+  margin-top: 3px;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .game-start-keyboard {
+    display: none;
+  }
+
+  .game-start-touch {
+    display: inline;
+  }
+
+  .game-desktop-hud,
+  .game-minimap,
+  .game-dashboard {
+    display: none !important;
+  }
+
+  .game-mobile-only {
+    display: flex;
+  }
+
+  .game-touch-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .game-route-mobile {
+    display: flex;
+  }
+
+  .game-route-banner {
+    display: none !important;
+  }
+
+  .game-car-actions {
+    display: none !important;
+  }
+
+  .game-mobile-only > :first-child {
+    max-width: calc(100% - 158px);
+  }
+}
+
+@media (min-width: 1200px) and (pointer: fine) {
+  .game-route-banner {
+    display: block;
+  }
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  .game-touch-controls {
+    padding-top: 0;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .game-touch-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+  }
+
+  .game-mobile-only {
+    padding-top: max(6px, env(safe-area-inset-top));
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: #f5f5f7;
+  padding: 0.65rem 1.1rem;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ============ Subtle Apple Pro Space Black Lighting ============ */
+.ambient-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(130px);
+  opacity: 0.16;
+  will-change: transform;
+}
+
+.aurora-orb-1 {
+  top: -22%;
+  left: 15%;
+  width: 52rem;
+  height: 36rem;
+  background: radial-gradient(circle, rgba(165, 180, 252, 0.55) 0%, transparent 70%);
+}
+
+.aurora-orb-2 {
+  top: 28%;
+  right: -14%;
+  width: 38rem;
+  height: 38rem;
+  background: radial-gradient(circle, rgba(226, 232, 240, 0.28) 0%, transparent 70%);
+}
+
+.aurora-orb-3 {
+  bottom: -20%;
+  left: 20%;
+  width: 44rem;
+  height: 34rem;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.28) 0%, transparent 72%);
+}
+
+/* ============ Typography & Surfaces ============ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #86868b;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.apple-headline {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 55%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.04em;
+}
+
+.poster-display {
+  font-family: "Anton", Impact, "Arial Black", sans-serif;
+}
+
+.poster-red-glow {
+  text-shadow: 0 0 42px rgba(239, 68, 68, 0.52), 0 0 14px rgba(225, 45, 57, 0.35);
+}
+
+.poster-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 35%, transparent 100%);
+}
+
+.apple-surface {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 32, 0.72) 0%,
+    rgba(16, 16, 20, 0.85) 100%
+  );
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* ============ 3D Perspective Tilt & Specular Glare ============ */
+.tilt-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  --glare-op: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  will-change: transform;
+}
+
+.tilt-3d:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.magnetic-el {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ============ Magic UI MagicCard + 3D Tilt ============ */
+.magic-spotlight-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mop: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.72) 0%, rgba(10, 10, 13, 0.88) 100%);
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  will-change: transform;
+}
+
+.magic-spotlight-card:hover {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.magic-spotlight-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--mop);
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgba(239, 68, 68, 0.14),
+    rgba(255, 255, 255, 0.05) 40%,
+    transparent 70%
+  );
+  transition: opacity 240ms ease;
+}
+
+/* ============ Magic UI BorderBeam ============ */
+.border-beam-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.border-beam-track {
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(239, 68, 68, 0.85) 330deg,
+    rgba(255, 255, 255, 0.9) 350deg,
+    transparent 360deg
+  );
+  animation: beam-spin 6s linear infinite;
+}
+
+.border-beam-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.5rem - 1px);
+  background: #0a0a0d;
+}
+
+@keyframes beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============ Light Mode Support (Warm Alabaster Titanium) ============ */
+html.light {
+  color-scheme: light;
+  background: #eceae4;
+}
+
+html.light body,
+html.light .bg-background {
+  background: #eceae4 !important;
+  color: #18181b;
+}
+
+html.light header {
+  border-color: rgba(24, 24, 27, 0.1) !important;
+}
+
+html.light header.bg-black\/80 {
+  background: rgba(236, 234, 228, 0.88) !important;
+}
+
+html.light .poster-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+}
+
+html.light .apple-surface,
+html.light .magic-spotlight-card,
+html.light .border-beam-inner {
+  background: #f7f5f0 !important;
+  border-color: rgba(24, 24, 27, 0.1) !important;
+  color: #18181b;
+  box-shadow: 0 18px 42px -18px rgba(24, 24, 27, 0.14);
+}
+
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.07\],
+html.light .divide-white\/\[0\.08\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(24, 24, 27, 0.12) !important;
+}
+
+html.light .bg-white\/\[0\.02\],
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\],
+html.light .bg-white\/\[0\.05\],
+html.light .bg-white\/\[0\.06\],
+html.light .bg-black\/60 {
+  background-color: rgba(24, 24, 27, 0.045) !important;
+}
+
+html.light .text-white,
+html.light .text-zinc-100,
+html.light .text-zinc-200 {
+  color: #18181b !important;
+}
+
+html.light .text-zinc-300,
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  color: #52525b !important;
+}
+
+html.light .text-red-200,
+html.light .text-red-300 {
+  color: #b91c1c !important;
+}
+
+html.light .poster-display,
+html.light .poster-display div {
+  color: #18181b !important;
+}
+
+html.light .poster-ai-text {
+  color: #f5f2eb !important;
+}
+
+html.light .hero-marquee-bar {
+  background: #eceae4 !important;
+  border-color: rgba(24, 24, 27, 0.12) !important;
+}
+
+html.light .poster-red-glow {
+  color: #dc2626 !important;
+  text-shadow: 0 0 28px rgba(220, 38, 38, 0.2);
+}
+
+/* ============ Realistic Hand Swipe Gesture Animation ============ */
+@keyframes hand-swipe-arc {
+  0% {
+    opacity: 0;
+    transform: translate3d(-26px, 4px, 0) scale(1.06) rotate(-6deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-26px, 0px, 0) scale(0.94) rotate(-4deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(34px, -6px, 0) scale(0.94) rotate(10deg);
+  }
+  82% {
+    opacity: 0;
+    transform: translate3d(46px, -10px, 0) scale(1.05) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-26px, 4px, 0) scale(1.06) rotate(-6deg);
+  }
+}
+
+@keyframes touch-ripple {
+  0%, 14% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  25% {
+    opacity: 0.75;
+    transform: scale(1.1);
+  }
+  62% {
+    opacity: 0.35;
+    transform: scale(1.45);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.animate-hand-swipe {
+  animation: hand-swipe-arc 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-touch-ripple {
+  animation: touch-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.tilt-3d-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  opacity: var(--glare-op);
+  background: radial-gradient(
+    460px circle at var(--gx) var(--gy),
+    rgba(255, 255, 255, 0.08),
+    transparent 60%
+  );
+  transition: opacity 240ms ease;
+}
+
+/* ============ Scroll-Triggered 3D Reveal ============ */
+.reveal-3d {
+  opacity: 0;
+  filter: blur(4px);
+  transform: perspective(1100px) translateY(22px) rotateX(4deg);
+  transition:
+    opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-3d.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: perspective(1100px) translateY(0) rotateX(0deg);
+}
+
+/* ============ Apple Platinum Primary CTA ============ */
+.apple-cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  padding: 0.78rem 1.5rem;
+  color: #000000;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 28px -8px rgba(255, 255, 255, 0.28);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.apple-cta-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px) scale(1.015);
+}
+
+.apple-cta-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.apple-cta-shine {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 100%
+  );
+  transition: transform 600ms ease;
+}
+
+.apple-cta-btn:hover .apple-cta-shine {
+  transform: translateX(110%) skewX(-20deg);
+}
+
+/* ============ Infinite Marquee (clean, zero edge gradient) ============ */
+.marquee-mask {
+  overflow: hidden;
+}
+
+@keyframes skill-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-skill-spin {
+  animation: skill-spin 9s linear infinite;
+}
+
+/* ============ Orbital Skills Solar System ============ */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: orbit-cw var(--dur, 24s) linear infinite;
+}
+
+.orbit-ring-ccw {
+  animation: orbit-ccw var(--dur, 32s) linear infinite;
+}
+
+.orbit-icon-cw {
+  animation: orbit-ccw var(--dur, 24s) linear infinite;
+}
+
+.orbit-icon-ccw {
+  animation: orbit-cw var(--dur, 32s) linear infinite;
+}
+
+/* ============ Preloader Background Effects (Meteors + Dot Grid + Pulse) ============ */
+.preloader-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+}
+
+@keyframes preloader-meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(215deg) translateX(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(215deg) translateX(-460px);
+  }
+}
+
+.preloader-meteor {
+  position: absolute;
+  width: 90px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.95), rgba(255, 255, 255, 0.4), transparent);
+  animation: preloader-meteor var(--dur, 2s) linear infinite;
+}
+
+.marquee-track {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============ Floating Apple Glass Dock ============ */
+.dock-pill {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 14, 18, 0.72);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+@keyframes success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes success-ring {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes check-draw {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes confetti-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.5) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.95;
+    transform: translate3d(var(--cx, 0px), var(--cy, -8px), 0) scale(1) rotate(var(--cr, 18deg));
+  }
+}
+
+.animate-success-pop {
+  animation: success-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-success-ring {
+  animation: success-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: check-draw 420ms 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-confetti-piece {
+  animation: confetti-float 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hand-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  40% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(20deg);
+  }
+  80% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes companion-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.animate-hand-wave {
+  transform-origin: 50px 44px;
+  animation: hand-wave 1.8s ease-in-out infinite;
+}
+
+.animate-companion-bob {
+  animation: companion-bob 2.8s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============ Reduced Motion ============ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-3d {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .tilt-3d {
+    transform: none !important;
+  }
+}
