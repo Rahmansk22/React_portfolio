@@ -17,6 +17,8 @@
     <meta name="theme-color" content="#060608" />
     <link rel="canonical" href="https://rahmansk.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="1024x1024" href="/rahman-logo.png" />
+    <link rel="apple-touch-icon" href="/rahman-logo.png" />
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website" />
@@ -42,42 +44,63 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Shaik Abdul Rahman",
-        "alternateName": "Rahman",
-        "url": "https://rahmansk.vercel.app/",
-        "image": "https://rahmansk.vercel.app/portrait.jpg",
-        "email": "mailto:rahmansk22066@gmail.com",
-        "jobTitle": "Full-Stack, Mobile & AI Developer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "SAB Digital Technologies"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Malla Reddy College of Engineering and Technology"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Hyderabad",
-          "addressRegion": "Telangana",
-          "addressCountry": "IN"
-        },
-        "knowsAbout": [
-          "React.js",
-          "Next.js",
-          "TypeScript",
-          "Java",
-          "Spring Boot",
-          "Python",
-          "MySQL",
-          "PyTorch",
-          "Artificial Intelligence",
-          "Mobile App Development"
-        ],
-        "sameAs": [
-          "https://github.com/Rahmansk22",
-          "https://www.linkedin.com/in/rahman-sk-3409973a1/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://rahmansk.vercel.app/#website",
+            "url": "https://rahmansk.vercel.app/",
+            "name": "Shaik Abdul Rahman",
+            "alternateName": "Rahman Portfolio",
+            "description": "Official portfolio of Shaik Abdul Rahman — Full-Stack, Mobile & AI Developer in Hyderabad, India."
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://rahmansk.vercel.app/#profilepage",
+            "url": "https://rahmansk.vercel.app/",
+            "name": "Shaik Abdul Rahman — Full-Stack, Mobile & AI Developer",
+            "isPartOf": { "@id": "https://rahmansk.vercel.app/#website" },
+            "mainEntity": { "@id": "https://rahmansk.vercel.app/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://rahmansk.vercel.app/#person",
+            "name": "Shaik Abdul Rahman",
+            "alternateName": "Rahman",
+            "url": "https://rahmansk.vercel.app/",
+            "image": "https://rahmansk.vercel.app/portrait.jpg",
+            "email": "mailto:rahmansk22066@gmail.com",
+            "jobTitle": "Full-Stack, Mobile & AI Developer",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "SAB Digital Technologies"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Malla Reddy College of Engineering and Technology"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Hyderabad",
+              "addressRegion": "Telangana",
+              "addressCountry": "IN"
+            },
+            "knowsAbout": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "Java",
+              "Spring Boot",
+              "Python",
+              "MySQL",
+              "PyTorch",
+              "Artificial Intelligence",
+              "Mobile App Development"
+            ],
+            "sameAs": [
+              "https://github.com/Rahmansk22",
+              "https://www.linkedin.com/in/rahman-sk-3409973a1/"
+            ]
+          }
         ]
       }
     </script>
@@ -90,20 +113,36 @@
     />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>
+    <div id="root">
       <main>
-        <h1>Shaik Abdul Rahman — Full-Stack, Mobile &amp; AI Developer</h1>
-        <p>
-          Full-Stack, Mobile &amp; AI Developer based in Hyderabad, Telangana, India. Experienced in
-          React.js, Next.js, TypeScript, Java, Spring Boot, MySQL, Python, and PyTorch.
-        </p>
-        <p>
-          Featured projects: DEVX (dev-x-ai.vercel.app), Dragon GPT (dragongpt.vercel.app), and
-          Aura Cart (aura-cart.vercel.app).
-        </p>
+        <h1>Shaik Abdul Rahman</h1>
+        <p>Full-Stack, Mobile &amp; AI Developer based in Hyderabad, Telangana, India.</p>
+        <section>
+          <h2>About Shaik Abdul Rahman</h2>
+          <p>
+            Full-Stack, Mobile &amp; AI Developer at SAB Digital Technologies, building web
+            applications, REST APIs, and LLM-powered products with React.js, Next.js, TypeScript,
+            Java, Spring Boot, MySQL, Python, and PyTorch.
+          </p>
+        </section>
+        <section>
+          <h2>Featured Projects</h2>
+          <ul>
+            <li><a href="https://dev-x-ai.vercel.app">DEVX</a> — AI-powered developer platform</li>
+            <li><a href="https://dragongpt.vercel.app">Dragon GPT</a> — Custom AI &amp; LLM workspace</li>
+            <li><a href="https://aura-cart.vercel.app">Aura Cart</a> — Modern full-stack e-commerce platform</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Connect</h2>
+          <ul>
+            <li><a href="https://github.com/Rahmansk22">GitHub — Rahmansk22</a></li>
+            <li><a href="https://www.linkedin.com/in/rahman-sk-3409973a1/">LinkedIn — Shaik Abdul Rahman</a></li>
+            <li><a href="mailto:rahmansk22066@gmail.com">rahmansk22066@gmail.com</a></li>
+          </ul>
+        </section>
       </main>
-    </noscript>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

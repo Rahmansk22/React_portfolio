@@ -32,9 +32,9 @@ export default function Hero() {
 
       {/* Name */}
       <div className="relative z-40 px-4 pt-2 text-center sm:pt-4">
-        <p className="text-[10px] font-semibold tracking-[0.42em] text-zinc-200 uppercase sm:text-xs">
+        <h1 className="text-[10px] font-semibold tracking-[0.42em] text-zinc-200 uppercase sm:text-xs">
           SHAIK ABDUL RAHMAN
-        </p>
+        </h1>
       </div>
 
       {/* Main Layered Poster Composition */}
